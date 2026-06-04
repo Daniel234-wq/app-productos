@@ -1,0 +1,46 @@
+<div class="container">
+  <header>
+    <h1>Producto disponible</h1>
+    <div class="header-actions">
+      <a routerLink="/codigo" class="btn btn-secondary">Ver código API</a>
+      <a routerLink="/productos/nuevo" class="btn btn-primary">+ Nuevo Producto</a>
+    </div>
+  </header>
+
+  @if (cargando()) {
+    <p class="info">Cargando producto...</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (!cargando() && !error()) {
+    @if (productos().length === 0) {
+      <p class="info">No hay productos registrados.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Categoría</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (producto of productos(); track producto.id) {
+            <tr>
+              <td>{{ producto.id }}</td>
+              <td>{{ producto.nombre }}</td>
+              <td>{{ producto.precio | currency:'COP':'symbol-narrow':'1.0-0' }}</td>
+              <td>{{ producto.stock }}</td>
+              <td>{{ producto.categoria }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+</div>

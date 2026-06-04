@@ -1,0 +1,48 @@
+<div class="container">
+  <h1>{{ modoEdicion() ? 'Editar' : 'Nuevo' }} Producto</h1>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" formControlName="nombre">
+      @if (campoInvalido('nombre')) {
+        <small class="error-text">Nombre requerido (mínimo 3 caracteres)</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="precio">Precio</label>
+      <input id="precio" type="number" formControlName="precio">
+      @if (campoInvalido('precio')) {
+        <small class="error-text">Precio inválido</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="stock">Stock</label>
+      <input id="stock" type="number" formControlName="stock">
+      @if (campoInvalido('stock')) {
+        <small class="error-text">Stock inválido</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="categoria">Categoría</label>
+      <input id="categoria" type="text" formControlName="categoria">
+      @if (campoInvalido('categoria')) {
+        <small class="error-text">Categoría requerida</small>
+      }
+    </div>
+
+    <div class="acciones">
+      <button type="submit" class="btn btn-primary" [disabled]="cargando()">
+        {{ cargando() ? 'Guardando...' : 'Guardar' }}
+      </button>
+      <a routerLink="/productos" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
